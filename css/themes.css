@@ -1,0 +1,8 @@
+/* Token default; nilai ditimpa oleh theme-engine.js dari theme_json */
+:root{--theme-primary:#9a7528;--theme-secondary:#c9a85c;--theme-accent:#6f5215;--theme-bg:#fbf7ee;--theme-surface:#fff;--theme-text:#3a2f1b;--theme-font-heading:"Cormorant Garamond";--theme-font-body:"Lora";--theme-radius:12px;--theme-btn-radius:10px;--theme-arch:999px 999px 12px 12px;--theme-ornament:none}
+:root[data-radius="none"]{--theme-radius:0px;--theme-btn-radius:0px;--theme-arch:0px}
+:root[data-radius="soft"]{--theme-radius:8px;--theme-btn-radius:8px;--theme-arch:120px 120px 8px 8px}
+:root[data-radius="round"]{--theme-radius:18px;--theme-btn-radius:14px;--theme-arch:999px 999px 18px 18px}
+:root[data-radius="pill"]{--theme-radius:26px;--theme-btn-radius:999px;--theme-arch:48px}
+:root[data-theme="black-java"] .invite{background-image:radial-gradient(color-mix(in srgb,var(--theme-primary) 22%,transparent) 1px,transparent 1.5px);background-size:22px 22px}
+:root[data-theme="blue-flowers"] .invite,:root[data-theme="botanical-nature"] .invite{background-image:radial-gradient(circle at 0 0,color-mix(in srgb,var(--theme-secondary) 40%,transparent),transparent 45%),radial-gradient(circle at 100% 100%,color-mix(in srgb,var(--theme-accent) 30%,transparent),transparent 45%);background-attachment:fixed}

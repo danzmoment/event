@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undangan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=DM+Serif+Display&family=Great+Vibes&family=Inter:wght@400;600&family=Lora:wght@400;600&family=Playfair+Display:wght@500;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/themes.css">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="invite locked">
+<div id="gate">
+  <div class="arch">
+    <p class="eyebrow" id="gate-type">Undangan</p>
+    <h1 id="gate-title">Memuat…</h1>
+    <p>Kepada Yth.</p>
+    <p class="guest" id="gate-name"></p>
+    <button class="btn" id="open" disabled>Buka Undangan</button>
+  </div>
+</div>
+<main id="app" hidden></main>
+<div class="dock" hidden>
+  <button class="btn" id="scroll-btn" aria-pressed="false">Auto Scroll</button>
+  <button class="btn" id="audio-btn" aria-pressed="false">Musik</button>
+</div>
+<script src="js/config.js"></script>
+<script src="js/theme-engine.js"></script>
+<script src="js/api.js"></script>
+<script src="js/invite.js"></script>
+</body>
+</html>

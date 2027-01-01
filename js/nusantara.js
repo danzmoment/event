@@ -140,7 +140,9 @@
       if (!groups[i].children.length) return null;
       const medal = el('span', { class: 'medali' });
       medal.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
-      const btn = el('button', { type: 'button', style: `animation-delay:-${i * .7}s`, onclick: () => { groups.forEach(g => g.classList.toggle('aktif', g === groups[i])); app.classList.add('popup'); panel.scrollTop = 0; } }, medal, el('span', { class: 'pita' }, name));
+      const gambar = key === 'minang' && ['mempelai', 'acara', 'galeri', 'hadiah', 'rsvp'][i];
+      const btn = el('button', { type: 'button', style: `animation-delay:-${i * .7}s`, onclick: () => { groups.forEach(g => g.classList.toggle('aktif', g === groups[i])); app.classList.add('popup'); panel.scrollTop = 0; } }, gambar ? el('img', { src: `css/tombol-${gambar}.webp`, alt: name }) : [medal, el('span', { class: 'pita' }, name)]);
+      if (gambar) btn.classList.add('stiker');
       if (bg) { btn.style.left = bg.pos[i][0] + '%'; btn.style.top = bg.pos[i][1] + '%'; }
       return btn;
     });

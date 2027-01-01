@@ -28,3 +28,27 @@
 .tabbar{position:fixed;z-index:39;bottom:8px;left:50%;transform:translateX(-50%);width:min(96vw,500px);display:flex;justify-content:space-around;background:var(--theme-surface);border:1px solid var(--theme-secondary);border-radius:99px;padding:2px 8px}
 .tabbar button{border:0;background:none;min-height:44px;color:var(--theme-primary);font:600 .78rem var(--theme-font-body),serif;cursor:pointer}
 [data-layout=nusantara] .dock{bottom:68px}
+
+/* Gerakan foto */
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.15) translate(2%,-2%)}}
+@keyframes ayun{50%{transform:translateY(-12px) rotate(1deg)}}
+#gate.photo{position:relative;isolation:isolate;overflow:hidden}
+[data-layout=nusantara] #gate.photo{background:var(--theme-primary)}
+#gate.photo::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 35%,var(--theme-primary) 95%),var(--cover) center/cover;animation:zoom 12s ease-in-out infinite alternate}
+.gallery button{overflow:hidden;border-radius:var(--theme-radius)}
+[data-layout=nusantara] .gallery button{border-radius:100px 8px 8px 8px}
+.gallery img{animation:zoom 9s ease-in-out infinite alternate}
+.gallery button:nth-child(even) img{animation-direction:alternate-reverse}
+.hosts img{animation:ayun 6s ease-in-out infinite}
+.hosts article:nth-child(even) img{animation-delay:-3s}
+
+/* Rekening sebagai kartu */
+.block .card:has(.account){width:min(100%,360px);min-height:215px;margin:18px auto;padding:20px 22px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;color:#fff;border:0;border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,var(--theme-primary) 75%,#000),var(--theme-primary) 55%,color-mix(in srgb,var(--theme-secondary) 70%,#000));box-shadow:0 12px 26px #0005}
+.card:has(.account) p{margin:0}
+.card:has(.account) .muted{align-self:flex-end;opacity:1;font-size:1.2rem;font-weight:700}
+.card:has(.account)::after{content:"";order:-1;width:46px;height:34px;border-radius:7px;background:linear-gradient(90deg,transparent 48%,#0004 49% 52%,transparent 53%),linear-gradient(transparent 46%,#0004 47% 53%,transparent 54%),linear-gradient(135deg,#f7e3a1,#b98d2e)}
+.card:has(.account) .muted{order:-2}
+.card:has(.account) .account{margin:14px 0 6px;font-size:clamp(1.2rem,6vw,1.6rem);letter-spacing:.08em}
+.block .card:has(.account) .btn{align-self:flex-end;margin-top:auto;color:#fff;border-color:#fff8}
+
+@media(prefers-reduced-motion:reduce){#gate.photo::before,.gallery img,.hosts img{animation:none}}

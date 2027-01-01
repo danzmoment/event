@@ -116,33 +116,41 @@
   const SAMA = { betawi: 'limas', aceh: 'bugis', melayu: 'limas', palembang: 'limas', banjar: 'bugis', ambon: 'limas', walnut: 'jawa' };
   const LABEL = { hero: ['💌', 'Undangan'], profile: ['👫', 'Mempelai'], schedule: ['📅', 'Acara'], gallery: ['🖼️', 'Galeri'], rsvp: ['✍️', 'RSVP'], gift: ['🎁', 'Hadiah'], story: ['📖', 'Cerita'], wishes: ['💬', 'Ucapan'], countdown: ['⏳', 'Hitung Mundur'], qr: ['🔳', 'QR'], closing: ['🙏', 'Penutup'] };
   /* Latar bergambar per adat. Posisi tombol [kiri %, atas %] di atas gambar */
-  const LATAR = {
-    minang: { src: 'css/latar-minang.jpg', pos: { hero: [17, 17], countdown: [83, 17], schedule: [50, 27], gallery: [18, 40], story: [82, 40], profile: [50, 47], gift: [13, 55], wishes: [87, 55], rsvp: [50, 66], qr: [50, 76], closing: [50, 86] } }
-  };
+  const LATAR = { minang: { src: 'css/latar-minang.jpg', pos: [[50, 45], [50, 23], [18, 58], [82, 58], [50, 72]] } };
+  // [nama, ikon (path SVG 24x24), bagian yang digabung]
+  const MENU = [
+    ['Mempelai', 'M12 20C-4 10 6-1 12 7C18-1 28 10 12 20Z', ['hero', 'profile', 'story']],
+    ['Acara', 'M4 6H20V20H4ZM4 11H20M8 3V8M16 3V8', ['schedule', 'countdown', 'qr']],
+    ['Galeri', 'M3 5H21V19H3ZM3 17L9 11L14 16L17 13L21 17', ['gallery', 'video']],
+    ['Hadiah', 'M4 10H20V20H4ZM3 7H21V10H3ZM12 7V20M12 7C5 7 7 1 12 7C17 1 19 7 12 7', ['gift']],
+    ['Ucapan', 'M3 5H21V19H3ZM3 6L12 13L21 6', ['rsvp', 'wishes', 'closing']]
+  ];
   const room = app => {
-    const { el } = UD, key = document.documentElement.dataset.motif;
-    const blocks = [...app.querySelectorAll('.block')];
+    const { el } = UD, key = document.documentElement.dataset.motif, bg = LATAR[key];
+    const groups = MENU.map(() => el('div', { class: 'isi' }));
+    app.querySelectorAll('.block').forEach(b => {
+      const i = MENU.findIndex(m => m[2].includes(b.id.replace('b-', '')));
+      groups[i < 0 ? 1 : i].append(b);
+    });
+    const panel = el('div', { class: 'panel' }, groups);
     const close = el('button', { type: 'button', class: 'tutup', 'aria-label': 'Tutup' }, '✕');
     const shade = el('div', { class: 'shade' });
-    const shut = () => { blocks.forEach(b => b.classList.remove('open')); app.classList.remove('popup'); };
-    close.onclick = shade.onclick = shut;
-    const spots = blocks.map((b, i) => {
-      const id = b.id.replace('b-', ''), [icon, name] = LABEL[id] || ['✨', b.querySelector('h2')?.textContent || 'Info'];
-      return el('button', { type: 'button', style: `animation-delay:-${i * .4}s`, onclick: () => { shut(); b.classList.add('open'); app.classList.add('popup'); b.scrollTop = 0; } }, el('span', {}, icon), name);
+    close.onclick = shade.onclick = () => app.classList.remove('popup');
+    const spots = MENU.map(([name, path], i) => {
+      if (!groups[i].children.length) return null;
+      const medal = el('span', { class: 'medali' });
+      medal.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
+      const btn = el('button', { type: 'button', style: `animation-delay:-${i * .7}s`, onclick: () => { groups.forEach(g => g.classList.toggle('aktif', g === groups[i])); app.classList.add('popup'); panel.scrollTop = 0; } }, medal, el('span', { class: 'pita' }, name));
+      if (bg) { btn.style.left = bg.pos[i][0] + '%'; btn.style.top = bg.pos[i][1] + '%'; }
+      return btn;
     });
+    const title = el('h2', {}, document.querySelector('#gate h1')?.textContent || ''), menu = el('div', { class: 'spots' }, spots);
     const house = el('div', { class: 'rumah' });
-    house.innerHTML = `<svg viewBox="0 0 320 240" aria-hidden="true"><path class="badan" d="M55 130H265V215H55Z"/><path class="atap" d="${ATAP[SAMA[key] || key]}"/><path class="pintu" d="M138 215V160Q160 140 182 160V215ZM75 150h35v30H75ZM210 150h35v30h-35ZM45 215h230v10H45Z"/></svg>`;
-    const title = el('h2', {}, document.querySelector('#gate h1')?.textContent || ''), bg = LATAR[key];
-    if (bg) spots.forEach((btn, i) => {
-      const [x, y] = bg.pos[blocks[i].id.replace('b-', '')] || [20 + (i % 3) * 30, 94];
-      btn.style.left = x + '%';
-      btn.style.top = y + '%';
-    });
-    const menu = el('div', { class: 'spots' }, spots);
+    house.innerHTML = `<svg viewBox="0 0 320 240" aria-hidden="true"><path class="badan" d="M55 130H265V215H55Z"/><path class="atap" d="${ATAP[SAMA[key] || key]}"/><path class="pintu" d="M138 215V160Q160 140 182 160V215ZM45 215h230v10H45Z"/></svg>`;
     app.prepend(bg
       ? el('div', { class: 'ruang gambar' }, el('div', { class: 'adegan' }, el('img', { src: bg.src, alt: '' }), title, menu))
       : el('div', { class: 'ruang' }, title, house, menu));
-    app.append(shade, close);
+    app.append(shade, panel, close);
   };
 
   /* Dipanggil setelah undangan dirender */

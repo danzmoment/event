@@ -116,7 +116,7 @@
   const SAMA = { betawi: 'limas', aceh: 'bugis', melayu: 'limas', palembang: 'limas', banjar: 'bugis', ambon: 'limas', walnut: 'jawa' };
   const LABEL = { hero: ['💌', 'Undangan'], profile: ['👫', 'Mempelai'], schedule: ['📅', 'Acara'], gallery: ['🖼️', 'Galeri'], rsvp: ['✍️', 'RSVP'], gift: ['🎁', 'Hadiah'], story: ['📖', 'Cerita'], wishes: ['💬', 'Ucapan'], countdown: ['⏳', 'Hitung Mundur'], qr: ['🔳', 'QR'], closing: ['🙏', 'Penutup'] };
   /* Latar bergambar per adat. Posisi tombol [kiri %, atas %] di atas gambar */
-  const LATAR = { minang: { src: 'css/latar-minang.jpg', pos: [[50, 45], [50, 23], [18, 58], [82, 58], [50, 72]] } };
+  const LATAR = { minang: { src: 'css/kamar-minang.jpg', pos: [[83, 43], [50, 35], [28, 60], [83, 74], [50, 89]] } };
   // [nama, ikon (path SVG 24x24), bagian yang digabung]
   const MENU = [
     ['Mempelai', 'M12 20C-4 10 6-1 12 7C18-1 28 10 12 20Z', ['hero', 'profile', 'story']],

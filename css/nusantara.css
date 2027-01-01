@@ -77,31 +77,29 @@
 
 /* Tema interaktif */
 [data-mode=ruang] #app{padding:0}
-[data-mode=ruang] #app .block:not(.open),[data-mode=ruang] #scroll-btn,.shade,.tutup{display:none}
-.ruang{min-height:100svh;display:flex;flex-direction:column;align-items:center;gap:14px;padding:32px 14px 100px;text-align:center;background:linear-gradient(var(--theme-bg) 55%,color-mix(in srgb,var(--theme-secondary) 45%,var(--theme-bg)))}
-.rumah{width:100%;max-width:400px}
-.rumah svg{width:100%;display:block}
-.badan{fill:var(--theme-secondary)}
-.atap{fill:var(--theme-primary);stroke:var(--theme-primary);stroke-width:5;stroke-linejoin:round}
-.pintu{fill:var(--theme-primary);opacity:.85}
-.spots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:100%;max-width:400px}
-.spots button{display:flex;flex-direction:column;align-items:center;gap:4px;border:2px solid var(--theme-secondary);border-radius:18px;padding:10px 4px;background:var(--theme-surface);color:var(--theme-primary);font:600 .8rem var(--theme-font-body),serif;cursor:pointer;animation:ayun 4s ease-in-out infinite}
-.spots span{font-size:1.9rem}
-html[data-mode=ruang] #app .block.open{position:fixed;z-index:45;inset:8svh 0 auto;margin:auto;width:min(92vw,460px);max-height:82svh;min-height:0;overflow-y:auto;overflow-x:hidden;border-radius:20px;background:var(--theme-surface);background-image:none!important;color:var(--theme-text);box-shadow:0 20px 50px #0008}
-html[data-mode=ruang] #app .block.open>:is(h2,blockquote,.salam){color:var(--theme-primary)}
-html[data-mode=ruang] #app .block.open>.btn.ghost{color:var(--theme-primary);border-color:var(--theme-primary)}
-#app.popup .shade{display:block;position:fixed;inset:0;z-index:44;background:#000a}
-#app.popup .tutup{display:block;position:fixed;z-index:46;top:calc(8svh - 16px);right:max(8px,calc(50% - 244px));width:42px;height:42px;border-radius:50%;border:2px solid #fff;background:var(--theme-primary);color:#fff;font-size:1.1rem;cursor:pointer}
-@media(prefers-reduced-motion:reduce){.spots button{animation:none}}
-
-/* Tombol WhatsApp */
-.wa{position:fixed;z-index:41;left:12px;bottom:76px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#0b7a3b;color:#fff;font:700 1rem sans-serif;text-decoration:none;box-shadow:0 4px 12px #0006}
-
-/* Latar bergambar */
+[data-mode=ruang] #scroll-btn,.shade,.tutup,.panel,.isi:not(.aktif){display:none}
+.ruang{min-height:100svh;display:flex;flex-direction:column;align-items:center;gap:14px;padding:32px 14px 100px;text-align:center;background:var(--theme-bg)}
+.rumah{width:100%;max-width:400px}.rumah svg{width:100%;display:block}
+.badan{fill:var(--theme-secondary)}.atap{fill:var(--theme-primary);stroke:var(--theme-primary);stroke-width:5}.pintu{fill:var(--theme-primary)}
+.spots{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;max-width:400px}
+.spots button{display:flex;flex-direction:column;align-items:center;border:0;background:none;padding:0;cursor:pointer;animation:ayun 4s ease-in-out infinite}
+.medali{width:max(52px,13cqw);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,#8a1f2c,var(--theme-primary) 70%);border:3px solid #f0c767;outline:2px dashed #f0c767;outline-offset:3px;animation:pendar 2.4s ease-in-out infinite}
+.medali svg{width:52%;fill:none;stroke:#ffe3a1;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.pita{margin-top:-2px;position:relative;padding:3px 16px;background:linear-gradient(#ffe7ae,#d9a441);color:#3d1008;font:700 max(.7rem,3cqw) var(--theme-font-body),serif;clip-path:polygon(0 0,100% 0,90% 50%,100% 100%,0 100%,10% 50%)}
+@keyframes pendar{50%{box-shadow:0 0 22px 7px #ffcf6a99}}
 .ruang.gambar{padding:0 0 90px;background:#131a33}
 .adegan{position:relative;width:100%;max-width:520px;container-type:inline-size}
 .adegan img{width:100%;display:block}
 [data-mode=ruang] #app .adegan h2{position:absolute;top:4%;left:0;right:0;margin:0;color:#f5d58a;font-size:11cqw;text-shadow:0 2px 8px #000}
 .adegan .spots{position:absolute;inset:0;display:block;max-width:none}
-.adegan .spots button{position:absolute;translate:-50% -50%;flex-direction:row;gap:4px;padding:5px 10px;border-radius:99px;font-size:max(.68rem,2.8cqw);white-space:nowrap;box-shadow:0 3px 10px #0009}
-.adegan .spots span{font-size:1.4em}
+.adegan .spots button{position:absolute;translate:-50% -50%}
+#app.popup .shade{display:block;position:fixed;inset:0;z-index:44;background:#000a}
+#app.popup .panel{display:block;position:fixed;z-index:45;inset:8svh 0 auto;margin:auto;width:min(92vw,460px);max-height:82svh;overflow:hidden auto;border-radius:20px;border:3px solid #d9a441;background:var(--theme-surface)}
+html[data-mode=ruang] #app .panel .block{background:var(--theme-surface);color:var(--theme-text)}
+html[data-mode=ruang] #app .panel .block>:is(h2,blockquote,.salam){color:var(--theme-primary)}
+html[data-mode=ruang] #app .panel .block>.btn.ghost{color:var(--theme-primary);border-color:var(--theme-primary)}
+#app.popup .tutup{display:block;position:fixed;z-index:46;top:calc(8svh - 16px);right:max(8px,calc(50% - 244px));width:42px;height:42px;border-radius:50%;border:2px solid #f0c767;background:var(--theme-primary);color:#fff;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.spots button,.medali{animation:none}}
+
+/* Tombol WhatsApp */
+.wa{position:fixed;z-index:41;left:12px;bottom:76px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#0b7a3b;color:#fff;font:700 1rem sans-serif;text-decoration:none;box-shadow:0 4px 12px #0006}

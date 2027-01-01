@@ -107,3 +107,8 @@ html[data-mode=ruang] #app .panel .block>.btn.ghost{color:var(--theme-primary);b
 /* Tombol bergambar */
 .spots button.stiker img{width:max(76px,20cqw);height:auto;filter:drop-shadow(0 4px 6px #0009)}
 .spots button.stiker:active img{transform:scale(.93)}
+.pita{white-space:nowrap}
+
+/* Ikon WhatsApp (Simple Icons) */
+.wa{font-size:0;background:#25d366}
+.wa::before{content:"";width:30px;height:30px;background:#fff;-webkit-mask:url(https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/whatsapp.svg) center/contain no-repeat;mask:url(https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/whatsapp.svg) center/contain no-repeat}

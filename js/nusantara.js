@@ -51,6 +51,27 @@
 
   UD.nusantara = { ADAT, AGAMA, theme, presets, fillText };
 
+  /* Foto galeri masuk dari luar, bergantian kiri dan kanan */
+  let watcher;
+  const slideGallery = app => {
+    watcher?.disconnect();
+    const section = app.querySelector('#b-gallery');
+    if (!section || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    section.style.overflow = 'hidden';
+    const photos = [...section.querySelectorAll('.gallery button')];
+    watcher = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target }) => {
+      if (!isIntersecting) return;
+      watcher.unobserve(target);
+      const side = photos.indexOf(target) % 2 ? 1 : -1;
+      target.style.opacity = '';
+      target.animate([
+        { opacity: 0, transform: `translateX(${side * 110}%) rotate(${side * 8}deg)` },
+        { opacity: 1, transform: 'none' }
+      ], { duration: 1200, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+    }), { threshold: .15 });
+    photos.forEach(p => { p.style.opacity = '0'; watcher.observe(p); });
+  };
+
   /* Dipanggil setelah undangan dirender */
   UD.decorate = ev => {
     const { el, $, safeUrl } = UD, app = $('#app'), gate = $('#gate');
@@ -64,6 +85,7 @@
     const cover = on && ev.features.gallery && safeUrl(ev.content.gallery?.[0]);
     gate.classList.toggle('photo', !!cover);
     gate.style.setProperty('--cover', cover ? `url("${cover}")` : 'none');
+    slideGallery(app);
     if (!on) return;
     app.querySelectorAll('#b-schedule .card').forEach(card => {
       const name = card.querySelector('h3').textContent;

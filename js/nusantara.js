@@ -2,6 +2,7 @@
 (() => {
   // slug: [nama, utama, emas/aksen terang, aksen gelap, latar, motif SVG 40x40]
   const ADAT = {
+    walnut: ['Jawa Walnut', '#4a3426', '#b9935a', '#6b4a22', '#efe6d8', 'M20 6C26 14 30 20 20 34C10 20 14 14 20 6M0 20h6M34 20h6'],
     minang: ['Minangkabau', '#52101a', '#d4a24c', '#7a4e12', '#f3eee2', 'M0 40L20 8L40 40M10 40L20 24L30 40'],
     jawa: ['Jawa', '#3b2618', '#c9a45c', '#6e4a1e', '#f4ecdc', 'M20 2Q30 12 20 20Q10 12 20 2M20 38Q30 28 20 20Q10 28 20 38M2 20Q12 10 20 20Q12 30 2 20M38 20Q28 10 20 20Q28 30 38 20'],
     sunda: ['Sunda', '#24503f', '#c8b273', '#5c4d1c', '#f3f5ec', 'M0 30Q10 10 20 30T40 30M0 14Q10 -6 20 14T40 14'],
@@ -37,6 +38,7 @@
     base(t, slug);
     const root = document.documentElement, m = ADAT[t.motif];
     root.dataset.layout = m ? 'nusantara' : '';
+    root.dataset.motif = t.motif || '';
     const svg = m && `<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><path d='${m[5]}' fill='none' stroke='${t.secondary_color || m[2]}' stroke-width='1.5'/></svg>`;
     root.style.setProperty('--motif', m ? `url("data:image/svg+xml,${encodeURIComponent(svg)}")` : 'none');
   };
@@ -72,6 +74,35 @@
     photos.forEach(p => { p.style.opacity = '0'; watcher.observe(p); });
   };
 
+  /* Nuansa video: tirai, gulir otomatis, kelopak jatuh, isi muncul bergantian */
+  let reveal;
+  const cinema = app => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const { el, $ } = UD, open = $('#open');
+    reveal?.disconnect();
+    if ('IntersectionObserver' in window) {
+      reveal = new IntersectionObserver(entries => entries.filter(e => e.isIntersecting).forEach(({ target }, i) => {
+        reveal.unobserve(target);
+        target.style.opacity = '';
+        target.animate([{ opacity: 0, transform: 'translateY(40px) scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 1100, delay: i * 250, easing: 'ease-out', fill: 'backwards' });
+      }), { threshold: .1 });
+      app.querySelectorAll('.block:not(#b-gallery) > *').forEach(n => { n.style.opacity = '0'; reveal.observe(n); });
+    }
+    if (open.dataset.cinema) return;
+    open.dataset.cinema = '1';
+    open.addEventListener('click', () => {
+      const curtain = el('div', { class: 'curtain', 'aria-hidden': 'true' }, el('i'), el('i'));
+      const petals = el('div', { class: 'petals', 'aria-hidden': 'true' }, Array.from({ length: 14 }, (_, i) =>
+        el('i', { style: `left:${(i * 73) % 100}%;animation-delay:-${(i * 1.7) % 11}s;animation-duration:${9 + i % 5}s` })));
+      document.body.append(curtain, petals);
+      setTimeout(() => curtain.remove(), 1900);
+      setTimeout(() => {
+        const b = $('#scroll-btn');
+        if (!b.hidden && b.getAttribute('aria-pressed') !== 'true') b.click();
+      }, 2800);
+    });
+  };
+
   /* Dipanggil setelah undangan dirender */
   UD.decorate = ev => {
     const { el, $, safeUrl } = UD, app = $('#app'), gate = $('#gate');
@@ -86,6 +117,7 @@
     gate.classList.toggle('photo', !!cover);
     gate.style.setProperty('--cover', cover ? `url("${cover}")` : 'none');
     slideGallery(app);
+    cinema(app);
     if (!on) return;
     app.querySelectorAll('#b-schedule .card').forEach(card => {
       const name = card.querySelector('h3').textContent;

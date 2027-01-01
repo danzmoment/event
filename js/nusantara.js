@@ -1,0 +1,83 @@
+/* Tema adat (tampilan) dan teks agama. Keduanya dipilih terpisah agar bisa dikombinasikan. */
+(() => {
+  // slug: [nama, utama, emas/aksen terang, aksen gelap, latar, motif SVG 40x40]
+  const ADAT = {
+    minang: ['Minangkabau', '#52101a', '#d4a24c', '#7a4e12', '#f3eee2', 'M0 40L20 8L40 40M10 40L20 24L30 40'],
+    jawa: ['Jawa', '#3b2618', '#c9a45c', '#6e4a1e', '#f4ecdc', 'M20 2Q30 12 20 20Q10 12 20 2M20 38Q30 28 20 20Q10 28 20 38M2 20Q12 10 20 20Q12 30 2 20M38 20Q28 10 20 20Q28 30 38 20'],
+    sunda: ['Sunda', '#24503f', '#c8b273', '#5c4d1c', '#f3f5ec', 'M0 30Q10 10 20 30T40 30M0 14Q10 -6 20 14T40 14'],
+    betawi: ['Betawi', '#0f5a57', '#f0b43c', '#a33b20', '#fff6e6', 'M0 0L10 14L20 0L30 14L40 0M10 24a4 4 0 1 0 .1 0M30 24a4 4 0 1 0 .1 0'],
+    batak: ['Batak', '#1c1414', '#d8453a', '#8e1f19', '#f5efe6', 'M0 20L10 10L20 20L30 10L40 20M0 30L10 20L20 30L30 20L40 30'],
+    bali: ['Bali', '#5a1e14', '#e0ac3a', '#80550a', '#faf0da', 'M20 4L26 14L36 20L26 26L20 36L14 26L4 20L14 14ZM20 14a6 6 0 1 0 .1 0'],
+    bugis: ['Bugis–Makassar', '#3f1650', '#d9b15a', '#765410', '#f6f0f7', 'M0 0L40 40M40 0L0 40M20 0V40M0 20H40'],
+    melayu: ['Melayu', '#0d4a38', '#dbb64d', '#6f5608', '#f5f3e4', 'M20 4L24 16L36 20L24 24L20 36L16 24L4 20L16 16Z'],
+    aceh: ['Aceh', '#181b18', '#d9ab2b', '#7c1d24', '#f7f1df', 'M20 2L38 20L20 38L2 20ZM20 12L28 20L20 28L12 20Z'],
+    palembang: ['Palembang', '#6d1230', '#e4bc5e', '#7c5a0c', '#fbf0e6', 'M20 6a7 7 0 1 0 .1 0M20 20a7 7 0 1 0 .1 0M6 13a7 7 0 1 0 .1 0M34 13a7 7 0 1 0 .1 0'],
+    banjar: ['Banjar', '#5b1746', '#d7b255', '#735300', '#f8eff2', 'M0 20Q20 0 40 20Q20 40 0 20M20 10V30'],
+    dayak: ['Dayak', '#14231c', '#e0a526', '#8a2d13', '#f4ecd9', 'M20 20C20 8 36 8 36 20C36 30 26 30 26 22M20 20C20 32 4 32 4 20C4 10 14 10 14 18'],
+    ambon: ['Ambon–Maluku', '#103a5c', '#d8b466', '#73560f', '#eef4f6', 'M0 20a10 10 0 0 1 20 0a10 10 0 0 1 20 0M0 40a10 10 0 0 1 20 0a10 10 0 0 1 20 0'],
+    papua: ['Papua', '#33170e', '#e08a2c', '#8a4308', '#f6ead8', 'M20 2V38M20 10L8 4M20 10L32 4M20 22L6 16M20 22L34 16M20 34L10 28M20 34L30 28'],
+    tionghoa: ['Tionghoa', '#8c0f12', '#eec15a', '#805b00', '#fff4e4', 'M4 4H36V36H12V12H28V28H20V20']
+  };
+  // [nama, sebutan nikah, salam buka, salam tutup, sambutan, sumber kutipan]
+  const AGAMA = {
+    umum: ['Umum / Lintas Agama', 'Resepsi Pernikahan', 'Salam sejahtera bagi kita semua', 'Hormat kami', 'Dengan penuh sukacita, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara kami.', ''],
+    islam: ['Islam', 'Walimatul ‘Ursy', 'Assalamu’alaikum Warahmatullahi Wabarakatuh', 'Wassalamu’alaikum Warahmatullahi Wabarakatuh', 'Dengan memohon rahmat dan ridha Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara kami.', 'QS. Ar-Rum: 21'],
+    kristen: ['Kristen Protestan', 'Pemberkatan Nikah', 'Salam sejahtera dalam kasih Tuhan Yesus Kristus', 'Tuhan Yesus memberkati', 'Dengan penuh syukur atas kasih karunia Tuhan, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara kami.', 'Matius 19:6'],
+    katolik: ['Katolik', 'Sakramen Perkawinan', 'Salam damai dalam kasih Kristus', 'Berkah Dalem', 'Dengan penuh syukur atas berkat Tuhan, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara kami.', 'Matius 19:6'],
+    hindu: ['Hindu', 'Pawiwahan', 'Om Swastiastu', 'Om Santih, Santih, Santih, Om', 'Atas asung kertha wara nugraha Ida Sang Hyang Widhi Wasa, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara kami.', ''],
+    buddha: ['Buddha', 'Pemberkahan Pernikahan', 'Namo Buddhaya', 'Sadhu, sadhu, sadhu', 'Dengan berkah Sang Tiratana, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara kami.', ''],
+    khonghucu: ['Khonghucu', 'Li Yuan Pernikahan', 'Wei De Dong Tian', 'Xian You Yi De', 'Dengan rahmat Tian Yang Maha Esa, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara kami.', '']
+  };
+  const theme = (slug, agama = '') => { const [, p, s, a, bg] = ADAT[slug]; return { primary_color: p, secondary_color: s, accent_color: a, bg_color: bg, surface_color: '#fffdf8', text_color: '#2b1d18', font_heading: 'Great Vibes', font_body: 'Lora', radius_style: 'soft', ornament_url: '', motif: slug, agama }; };
+  const presets = Object.keys(ADAT).map(slug => ({ slug: 'adat-' + slug, name: 'Adat ' + ADAT[slug][0], category: 'tradisi,adat,keluarga', theme: theme(slug) }));
+  UD.PRESETS.push(...presets);
+
+  const base = UD.applyTheme;
+  UD.applyTheme = (t = {}, slug = '') => {
+    base(t, slug);
+    const root = document.documentElement, m = ADAT[t.motif];
+    root.dataset.layout = m ? 'nusantara' : '';
+    const svg = m && `<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><path d='${m[5]}' fill='none' stroke='${t.secondary_color || m[2]}' stroke-width='1.5'/></svg>`;
+    root.style.setProperty('--motif', m ? `url("data:image/svg+xml,${encodeURIComponent(svg)}")` : 'none');
+  };
+
+  const fillText = (ev, key) => {
+    const a = AGAMA[key]; if (!a) return;
+    ev.theme = { ...ev.theme, agama: key };
+    ev.content.greeting = a[4];
+    ev.content.quote = ev.event_type === 'Pernikahan' ? a[5] : '';
+    if (ev.event_type === 'Pernikahan') ev.subtitle = a[1];
+  };
+
+  UD.nusantara = { ADAT, AGAMA, theme, presets, fillText };
+
+  /* Dipanggil setelah undangan dirender */
+  UD.decorate = ev => {
+    const { el, $, safeUrl } = UD, app = $('#app'), gate = $('#gate');
+    document.querySelector('.tabbar')?.remove();
+    const on = document.documentElement.dataset.layout === 'nusantara';
+    const a = AGAMA[ev.theme.agama];
+    if (a) {
+      $('#b-profile')?.prepend(el('p', { class: 'salam' }, a[2]));
+      $('#b-closing')?.append(el('p', { class: 'salam' }, a[3]));
+    }
+    const cover = on && ev.features.gallery && safeUrl(ev.content.gallery?.[0]);
+    gate.classList.toggle('photo', !!cover);
+    gate.style.setProperty('--cover', cover ? `url("${cover}")` : 'none');
+    if (!on) return;
+    app.querySelectorAll('#b-schedule .card').forEach(card => {
+      const name = card.querySelector('h3').textContent;
+      const s = (ev.content.sessions || []).find(x => (x.name || 'Acara') === name);
+      const d = s && UD.toDate(s.start, ev.timezone);
+      if (!d) return;
+      const f = o => new Intl.DateTimeFormat('id-ID', { timeZone: ev.timezone, ...o }).format(d);
+      card.classList.add('datecard');
+      card.prepend(el('div', { class: 'bigdate' }, el('strong', {}, f({ day: '2-digit' })), el('span', {}, f({ month: 'long', year: 'numeric' }))), el('span', { class: 'side', 'aria-hidden': 'true' }, name));
+    });
+    const links = [['hero', 'Awal'], ['profile', 'Mempelai'], ['schedule', 'Acara'], ['gallery', 'Galeri'], ['rsvp', 'RSVP'], ['qr', 'QR']]
+      .filter(([id]) => $('#b-' + id)).map(([id, t]) => el('button', { type: 'button', onclick: () => $('#b-' + id).scrollIntoView() }, ev.event_type !== 'Pernikahan' && id === 'profile' ? 'Profil' : t));
+    const bar = el('nav', { class: 'tabbar' }, links);
+    bar.hidden = app.hidden;
+    document.body.append(bar);
+  };
+})();

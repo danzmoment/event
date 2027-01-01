@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buat Undangan Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=DM+Serif+Display&family=Great+Vibes&family=Inter:wght@400;600&family=Lora:wght@400;600&family=Playfair+Display:wght@500;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/themes.css">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/nusantara.css">
+</head>
+<body class="portal">
+<header class="top"><strong class="brand">Undangan Digital</strong><nav><a href="#tema">Tema</a><a href="#fitur">Fitur</a><a href="admin.html">Admin</a></nav></header>
+<main>
+<section class="lead">
+  <div>
+    <h1>Satu tautan untuk setiap momen.</h1>
+    <p>Pilih jenis acara, isi tiga data, dan draft undangan Anda siap dilengkapi. Semua fitur terbuka, tanpa biaya langganan.</p>
+    <a class="btn ghost" href="invite.html?event=demo">Lihat contoh undangan</a>
+  </div>
+  <form id="quick-form" class="card" novalidate>
+    <span id="mulai"></span>
+    <p class="muted" id="step-label"></p>
+    <div data-step="1">
+      <h2>Acara apa?</h2>
+      <div id="type-box" class="chips"></div>
+      <button type="button" class="btn" id="next">Lanjut</button>
+    </div>
+    <div data-step="2" hidden>
+      <h2>Data acara</h2>
+      <label>Judul <input name="title" maxlength="120" placeholder="Contoh: Raka &amp; Sinta"></label>
+      <label>Tanggal &amp; jam <input name="event_datetime" type="datetime-local"></label>
+      <label>Zona waktu <select name="timezone"><option value="Asia/Jakarta">WIB</option><option value="Asia/Makassar">WITA</option><option value="Asia/Jayapura">WIT</option></select></label>
+      <label>Nomor WA pemilik <input name="owner_wa" type="tel" inputmode="tel" placeholder="08xxxxxxxxxx"></label>
+      <p class="muted">Nomor disimpan privat dan tidak tampil di undangan. Tema: <strong id="chosen"></strong></p>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="row"><button type="button" class="btn ghost" id="back">Kembali</button><button type="submit" class="btn">Buat Draft</button></div>
+    </div>
+    <p id="result" role="status"></p>
+  </form>
+</section>
+<section id="tema">
+  <h2>Katalog Tema</h2>
+  <input id="search" type="search" placeholder="Cari tema atau kategori" aria-label="Cari tema">
+  <div id="filters" class="chips"></div>
+  <div id="themes" class="grid"></div>
+</section>
+<section><h2>Direktori Acara</h2><div id="directory" class="grid"></div></section>
+<section id="fitur"><h2>Fitur</h2><p class="muted">Aktifkan atau matikan per acara dari panel admin.</p><ul id="features" class="feature-list"></ul></section>
+</main>
+<script src="js/config.js"></script>
+<script src="js/theme-engine.js"></script>
+<script src="js/nusantara.js"></script>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

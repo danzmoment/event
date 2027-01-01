@@ -103,3 +103,7 @@ html[data-mode=ruang] #app .panel .block>.btn.ghost{color:var(--theme-primary);b
 
 /* Tombol WhatsApp */
 .wa{position:fixed;z-index:41;left:12px;bottom:76px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#0b7a3b;color:#fff;font:700 1rem sans-serif;text-decoration:none;box-shadow:0 4px 12px #0006}
+
+/* Tombol bergambar */
+.spots button.stiker img{width:max(76px,20cqw);height:auto;filter:drop-shadow(0 4px 6px #0009)}
+.spots button.stiker:active img{transform:scale(.93)}

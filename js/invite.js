@@ -14,7 +14,10 @@
   const guestName = () => guest?.name || (to ? titleCase(to) : 'Tamu Undangan');
   const block = (id, title, ...kids) => el('section', { class: 'block', id: 'b-' + id }, title && el('h2', {}, title), ...kids);
   const sessions = () => {
-    const all = (ev.content.sessions || []).map((s, i) => ({ ...s, n: i + 1 }));
+    const all = (ev.content.sessions || []).map((s, i) => {
+      const link = /^https?:\/\//i.test(s.address || '');
+      return { ...s, n: i + 1, address: link ? '' : s.address, maps_url: s.maps_url || (link ? s.address : '') };
+    });
     const n = Number(guest?.session || q.get('sesi') || 0);
     const mine = all.filter(s => s.n === n);
     return mine.length ? mine : all;
@@ -39,6 +42,12 @@
     const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Undangan Digital//ID', 'BEGIN:VEVENT', `UID:${ev.slug}-${s.n}@undangan`, `DTSTAMP:${stamp(new Date())}`, `DTSTART:${stamp(a)}`, `DTEND:${stamp(b)}`, `SUMMARY:${esc(ev.title + ' - ' + s.name)}`, `LOCATION:${esc([s.venue, s.address].filter(Boolean).join(', '))}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
     const link = el('a', { href: URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })), download: `${ev.slug}.ics` });
     link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  }
+
+  function mapFrame(s) {
+    const c = /(?:@|!3d|[?&]q=)(-?\d+\.\d+)(?:,|!4d)(-?\d+\.\d+)/.exec(s.maps_url || '');
+    const query = c ? `${c[1]},${c[2]}` : [s.venue, s.address].filter(Boolean).join(', ');
+    return query ? el('iframe', { class: 'video', src: 'https://maps.google.com/maps?' + new URLSearchParams({ q: query, z: 16, output: 'embed' }), title: 'Peta lokasi ' + (s.name || 'acara'), loading: 'lazy' }) : null;
   }
 
   function countdown() {
@@ -82,8 +91,9 @@
     schedule: () => sessions().length ? block('schedule', 'Jadwal Acara', sessions().map(s => el('article', { class: 'card' },
       el('h3', {}, s.name || 'Acara'), el('p', {}, formatDate(s.start, ev.timezone)),
       s.venue && el('p', {}, el('strong', {}, s.venue)), s.address && el('p', { class: 'muted' }, s.address),
+      ev.features.maps && mapFrame(s),
       el('div', { class: 'row' },
-        ev.features.maps && safeUrl(s.maps_url) && el('a', { class: 'btn', href: s.maps_url, target: '_blank', rel: 'noopener' }, 'Buka Maps'),
+        ev.features.maps && safeUrl(s.maps_url) && el('a', { class: 'btn', href: s.maps_url, target: '_blank', rel: 'noopener' }, 'Buka di Google Maps'),
         ev.features.calendar && range(s) && el('button', { class: 'btn ghost', onclick: () => downloadIcs(s) }, 'Simpan (.ics)'),
         ev.features.calendar && range(s) && el('a', { class: 'btn ghost', href: googleLink(s), target: '_blank', rel: 'noopener' }, 'Google Calendar'))))) : null,
     rundown: () => ev.content.rundown?.length ? block('rundown', 'Susunan Acara', el('ol', { class: 'rundown' },

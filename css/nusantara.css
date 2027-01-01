@@ -52,3 +52,25 @@
 .block .card:has(.account) .btn{align-self:flex-end;margin-top:auto;color:#fff;border-color:#fff8}
 
 @media(prefers-reduced-motion:reduce){#gate.photo::before,.gallery img,.hosts img{animation:none}}
+
+/* Jawa Walnut: serat kayu dan bingkai gunungan */
+[data-motif=walnut] #app .block:nth-child(even),[data-motif=walnut] #app #b-hero{background:repeating-linear-gradient(92deg,#0000 0 9px,#0000001c 9px 11px,#0000 11px 23px,#ffffff0a 23px 24px),var(--theme-primary)}
+[data-motif=walnut] #b-hero .arch,[data-motif=walnut] .hosts img,[data-motif=walnut] .gallery button,[data-motif=walnut] .gallery img{border-radius:50% 50% 8px 8px/28% 28% 8px 8px}
+[data-motif=walnut] #b-hero .arch{padding-top:110px;border:2px solid var(--theme-secondary);outline:1px solid var(--theme-secondary);outline-offset:6px}
+[data-motif=walnut] .hosts img{box-shadow:0 0 0 4px var(--theme-bg),0 0 0 6px var(--theme-secondary)}
+[data-motif=walnut] .gallery{gap:24px}
+
+/* Nuansa video */
+.curtain{position:fixed;inset:0;z-index:80;display:flex;pointer-events:none}
+.curtain i{flex:1;background:var(--motif),var(--theme-primary);animation:buka-kiri 1.6s .2s ease-in-out forwards}
+.curtain i+i{animation-name:buka-kanan}
+@keyframes buka-kiri{to{transform:translateX(-100%)}}
+@keyframes buka-kanan{to{transform:translateX(100%)}}
+.petals{position:fixed;inset:0;z-index:30;overflow:hidden;pointer-events:none}
+.petals i{position:absolute;top:-20px;width:11px;height:16px;border-radius:100% 0;background:var(--theme-secondary);opacity:.7;animation:jatuh linear infinite}
+@keyframes jatuh{to{transform:translate(70px,110vh) rotate(420deg)}}
+#gate .arch>*{animation:muncul 1.2s ease-out backwards}
+#gate .arch>:nth-child(2){animation-delay:.4s}
+#gate .arch>:nth-child(n+3){animation-delay:.9s}
+@keyframes muncul{from{opacity:0;transform:translateY(30px)}}
+@media(prefers-reduced-motion:reduce){#gate .arch>*{animation:none}}

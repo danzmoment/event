@@ -75,49 +75,39 @@
 @keyframes muncul{from{opacity:0;transform:translateY(30px)}}
 @media(prefers-reduced-motion:reduce){#gate .arch>*{animation:none}}
 
-/* Tema interaktif */
-[data-mode=ruang] #app{padding:0}
-[data-mode=ruang] #scroll-btn,.shade,.tutup,.panel,.isi:not(.aktif){display:none}
-.ruang{min-height:100svh;display:flex;flex-direction:column;align-items:center;gap:14px;padding:32px 14px 100px;text-align:center;background:var(--theme-bg)}
-.rumah{width:100%;max-width:400px}.rumah svg{width:100%;display:block}
-.badan{fill:var(--theme-secondary)}.atap{fill:var(--theme-primary);stroke:var(--theme-primary);stroke-width:5}.pintu{fill:var(--theme-primary)}
-.spots{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;max-width:400px}
-.spots button{display:flex;flex-direction:column;align-items:center;border:0;background:none;padding:0;cursor:pointer;animation:ayun 4s ease-in-out infinite}
-.medali{width:max(52px,13cqw);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,#8a1f2c,var(--theme-primary) 70%);border:3px solid #f0c767;outline:2px dashed #f0c767;outline-offset:3px;animation:pendar 2.4s ease-in-out infinite}
-.medali svg{width:52%;fill:none;stroke:#ffe3a1;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
-.pita{margin-top:-2px;position:relative;padding:3px 16px;background:linear-gradient(#ffe7ae,#d9a441);color:#3d1008;font:700 max(.7rem,3cqw) var(--theme-font-body),serif;clip-path:polygon(0 0,100% 0,90% 50%,100% 100%,0 100%,10% 50%)}
-@keyframes pendar{50%{box-shadow:0 0 22px 7px #ffcf6a99}}
-.ruang.gambar{padding:0 0 90px;background:#131a33}
-.adegan{position:relative;width:100%;max-width:520px;container-type:inline-size}
-.adegan img{width:100%;display:block}
-[data-mode=ruang] #app .adegan h2{position:absolute;top:4%;left:0;right:0;margin:0;color:#f5d58a;font-size:11cqw;text-shadow:0 2px 8px #000}
-.adegan .spots{position:absolute;inset:0;display:block;max-width:none}
-.adegan .spots button{position:absolute;translate:-50% -50%}
-#app.popup .shade{display:block;position:fixed;inset:0;z-index:44;background:#000a}
-#app.popup .panel{display:block;position:fixed;z-index:45;inset:8svh 0 auto;margin:auto;width:min(92vw,460px);max-height:82svh;overflow:hidden auto;border-radius:20px;border:3px solid #d9a441;background:var(--theme-surface)}
-html[data-mode=ruang] #app .panel .block{background:var(--theme-surface);color:var(--theme-text)}
-html[data-mode=ruang] #app .panel .block>:is(h2,blockquote,.salam){color:var(--theme-primary)}
-html[data-mode=ruang] #app .panel .block>.btn.ghost{color:var(--theme-primary);border-color:var(--theme-primary)}
-#app.popup .tutup{display:block;position:fixed;z-index:46;top:calc(8svh - 16px);right:max(8px,calc(50% - 244px));width:42px;height:42px;border-radius:50%;border:2px solid #f0c767;background:var(--theme-primary);color:#fff;cursor:pointer}
-@media(prefers-reduced-motion:reduce){.spots button,.medali{animation:none}}
+/* Latar berornamen bergerak */
+[data-scene]:not([data-scene=""]) #gate,[data-scene]:not([data-scene=""]) #app #b-hero{position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:start center;min-height:100svh;padding:clamp(70px,13svh,130px) 24px 220px;background:var(--motif),var(--theme-bg);color:var(--theme-text)}
+[data-scene]:not([data-scene=""]) #gate::after,[data-scene]:not([data-scene=""]) #b-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 38%,var(--theme-bg) 30%,color-mix(in srgb,var(--theme-bg) 80%,transparent))}
+[data-scene]:not([data-scene=""]) #gate .arch,[data-scene]:not([data-scene=""]) #b-hero .arch{position:relative;isolation:isolate;z-index:1;align-self:start;width:min(86%,340px);padding:62px 30px 34px;background:none;border:0;outline:0;border-radius:0;color:var(--theme-text)}
+[data-scene]:not([data-scene=""]) #gate :is(h1,.eyebrow),[data-scene]:not([data-scene=""]) #b-hero h1{color:var(--theme-primary)}
+[data-scene]:not([data-scene=""]) #gate h1{font-size:clamp(2rem,9vw,2.8rem)}
+[data-scene]:not([data-scene=""]) #gate .btn{background:var(--theme-primary);border-color:var(--theme-primary);color:var(--theme-bg)}
+.bingkai{position:absolute;inset:0;z-index:-1}
+.bingkai svg{width:100%;height:100%;display:block}
+#gate .arch>.bingkai{animation:none}
+.scene{position:absolute;inset:0;pointer-events:none}
+.scene>div{position:absolute}
+.scene svg{display:block;width:100%;height:auto;overflow:visible}
+.gantungan{top:0;left:50%;width:min(100%,520px);translate:-50% 0}
+.rumah{bottom:0;left:50%;width:min(100%,520px);translate:-50% 0;animation:naik 1.8s ease-out backwards}
+.bunga{bottom:-8px;width:min(34%,165px);transform-origin:0 100%;animation:goyang 6s ease-in-out infinite alternate}
+.bunga.kiri{left:-6px}
+.bunga.kanan{right:-6px;scale:-1 1;animation-delay:-3s}
+.gantung{animation:ayunan 4.5s ease-in-out infinite alternate}
+.putar{animation:putar 24s linear infinite;transform-origin:0 0}
+@keyframes ayunan{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes goyang{from{transform:rotate(-3deg) scale(.97)}to{transform:rotate(4deg) scale(1.04)}}
+@keyframes putar{to{transform:rotate(360deg)}}
+@keyframes naik{from{opacity:0;transform:translateY(60%)}}
 
-/* Tombol WhatsApp */
-.wa{position:fixed;z-index:41;left:12px;bottom:76px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#0b7a3b;color:#fff;font:700 1rem sans-serif;text-decoration:none;box-shadow:0 4px 12px #0006}
+/* Gerak khas: janur melambai, lampion berayun pelan, bulu dan manggar lebih lincah */
+[data-scene=tionghoa] .gantung{animation-duration:3.2s}
+:is([data-scene=dayak],[data-scene=papua],[data-scene=betawi]) .gantung{animation-duration:2.6s}
+:is([data-scene=jawa],[data-scene=walnut]) .gantung{animation-duration:7s}
 
-/* Tombol bergambar */
-.spots button.stiker img{width:max(76px,20cqw);height:auto;filter:drop-shadow(0 4px 6px #0009)}
-.spots button.stiker:active img{transform:scale(.93)}
-.pita{white-space:nowrap}
+/* Jika ada foto sampul, foto tetap jadi latar; ornamen hanya membingkai */
+[data-scene]:not([data-scene=""]) #gate.photo{background:var(--theme-primary);place-items:end center;padding-bottom:40px}
+[data-scene]:not([data-scene=""]) #gate.photo::after,#gate.photo .rumah,#gate.photo .bingkai{display:none}
+[data-scene]:not([data-scene=""]) #gate.photo :is(.arch,h1,.eyebrow){color:#fff}
 
-/* Ikon WhatsApp (Simple Icons) */
-.wa{font-size:0;background:#25d366}
-.wa::before{content:"";width:30px;height:30px;background:#fff;-webkit-mask:url(https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/whatsapp.svg) center/contain no-repeat;mask:url(https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/whatsapp.svg) center/contain no-repeat}
-
-/* Pembuka interaktif Minangkabau */
-html[data-mode=ruang][data-motif=minang] #gate{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(circle at 50% 70%,#7a1c28,#2a070c 75%)}
-html[data-mode=ruang][data-motif=minang] #gate::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:52svh;background:url(pembuka-minang.jpg) center/cover;-webkit-mask:linear-gradient(#000 72%,#0000);mask:linear-gradient(#000 72%,#0000);animation:zoom 14s ease-in-out infinite alternate}
-html[data-mode=ruang][data-motif=minang] #gate .arch{width:min(86vw,400px);margin-bottom:6svh;padding:26px 18px;border-top:2px solid #f0c767;border-bottom:2px solid #f0c767;text-align:center}
-html[data-mode=ruang][data-motif=minang] #gate h1{color:#ffdf94;text-shadow:0 3px 10px #000}
-html[data-mode=ruang][data-motif=minang] #gate .btn{background:linear-gradient(#ffe7ae,#d9a441);color:#3d1008;border:0;font-weight:700;animation:muncul 1.2s .9s ease-out backwards,pendar 2.4s 2.2s ease-in-out infinite}
-/* Tirai menjadi pintu kayu */
-html[data-mode=ruang] .curtain i{background:repeating-linear-gradient(90deg,#0000 0 30px,#0005 30px 33px),linear-gradient(#6b3d1f,#3b1f0f);box-shadow:inset 0 0 0 10px #8a5a2b,inset 0 0 0 14px #d9a441}
+@media(prefers-reduced-motion:reduce){.rumah,.bunga,.gantung,.putar{animation:none}}

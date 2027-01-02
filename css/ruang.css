@@ -1,0 +1,49 @@
+/* Tema interaktif Ruang Kisah */
+[data-ruang]:not([data-ruang=""]) .invite{background:#2b1d16}
+[data-ruang]:not([data-ruang=""]) #gate{background:#fff}
+[data-ruang]:not([data-ruang=""]) #gate .arch{width:min(100%,420px);padding:10px;background:#fdf8e1;border:12px solid #dba979;border-radius:28px;outline:0;color:#4a2508}
+[data-ruang]:not([data-ruang=""]) #gate .eyebrow{display:none}
+[data-ruang]:not([data-ruang=""]) :is(#gate h1,.papan){margin:0 0 10px;padding:12px 8px;border:1px solid #7a4a05;border-radius:8px;background:#ffc60b;color:#fff;font:700 clamp(1.5rem,7vw,2.1rem) "Poppins",sans-serif;text-shadow:0 3px 0 #8a5a10}
+[data-ruang]:not([data-ruang=""]) #gate p{margin:6px 0}
+[data-ruang]:not([data-ruang=""]) #gate .guest{padding:4px;border-radius:8px;background:#c99468}
+[data-ruang]:not([data-ruang=""]) #gate .btn{margin-top:6px;background:#ffc60b;border-color:#7a4a05;color:#4a2508;border-radius:8px;font-size:1.1rem}
+.pintu svg{display:block;width:100%;border-radius:6px}
+
+[data-ruang]:not([data-ruang=""]) #app{max-width:none;padding:0;min-height:100svh;display:grid;place-items:center;overflow:hidden}
+[data-ruang]:not([data-ruang=""]) .dock{top:8px;bottom:auto}
+.kamar{position:relative;width:min(100vw,calc(100svh * 9 / 16));aspect-ratio:9/16;overflow:hidden;background:center/cover;container-type:inline-size}
+.kamar .gambar svg{display:block;width:100%;height:100%}
+.kamar .gambar{position:absolute;inset:0}
+.hiasan{position:absolute;top:0;left:0;width:100%;pointer-events:none}
+.hiasan svg{display:block;width:100%;overflow:visible}
+.tirai{animation:tirai 5s ease-in-out infinite alternate}
+.awan{animation:awan 14s ease-in-out infinite alternate}
+.kucing{animation:napas 3s ease-in-out infinite alternate;transform-origin:236px 582px}
+@keyframes tirai{from{transform:skewX(-1.5deg)}to{transform:skewX(2deg)}}
+@keyframes awan{to{transform:translateX(44px)}}
+@keyframes napas{to{transform:scale(1.04,1.08)}}
+.benda{position:absolute;width:23%;padding:0;border:0;background:none;cursor:pointer;animation:apung 3.2s ease-in-out infinite alternate}
+.benda:nth-of-type(even){animation-delay:-1.6s}
+.benda svg{display:block;width:100%;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff) drop-shadow(0 4px 4px #0006)}
+.benda>span{display:inline-block;position:relative;margin-top:-10px;padding:2px 8px;border-radius:99px;background:#c1763a;color:#fff;font:700 clamp(9px,3.2cqw,13px) "Poppins",sans-serif;white-space:nowrap;box-shadow:0 2px 0 #7a4518}
+.benda:hover svg,.benda:focus-visible svg{transform:scale(1.08)}
+@keyframes apung{to{translate:0 -5px}}
+.info{position:absolute;left:4%;top:1.5%;z-index:2;width:42px;height:42px;border:3px solid #fff;border-radius:14px;background:#7a4a24;color:#fff;font:700 1.2rem serif;cursor:pointer}
+
+.kisah{width:min(94vw,440px);max-height:88svh;padding:14px 14px 0 0;border:0;background:none;overflow:visible;color:var(--theme-text);text-align:center}
+.kisah[open]{animation:muncul .35s ease-out}
+.kisah::backdrop{background:#000b}
+.kisah .isi{max-height:calc(88svh - 14px);overflow:auto;margin-left:14px;padding:18px 20px 28px;border-radius:14px;background:var(--theme-surface)}
+.tutup{position:absolute;top:0;right:0;z-index:2;width:40px;height:40px;border:3px solid #fff;border-radius:50%;background:#d9433b;color:#fff;font-weight:700;cursor:pointer}
+.kisah .isi>.ikon svg{width:150px;max-width:55%}
+.kisah .block{padding:16px 0}
+.kisah h2{color:var(--theme-primary)}
+.kisah .papan{color:#fff}
+.menu{display:flex;width:100%;gap:12px;align-items:center;margin:10px 0;padding:10px 12px;border:0;border-top:6px solid var(--theme-primary);border-radius:8px;background:color-mix(in srgb,var(--theme-secondary) 45%,#fff);color:#2b1d18;font:400 .88rem var(--theme-font-body),serif;text-align:left;cursor:pointer}
+.menu .ikon{flex:0 0 64px}.menu .ikon svg{width:100%;display:block}
+.menu strong{display:block;text-transform:uppercase}
+.warna{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.warna span{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:84px}
+.warna i{width:36px;height:36px;border-radius:50%;background:#bbb;border:1px solid #0002}
+@media(prefers-reduced-motion:reduce){.tirai,.awan,.kucing,.benda,.kisah[open]{animation:none}}
+[data-ruang]:not([data-ruang=""]) #scroll-btn{display:none!important}

@@ -118,6 +118,8 @@
       lines('Galeri (satu URL gambar https per baris)', 'gallery'),
       field('URL video (YouTube/Vimeo)', c, 'video_url', { type: 'url' }), field('URL live streaming', c, 'livestream_url', { type: 'url' }),
       lines('Amplop: bank | nomor | atas nama', 'gifts', ['bank', 'number', 'holder'], 'BCA | 1234567890 | Sinta'),
+      lines('Cerita (tema Ruang Kisah): judul | waktu | kisah', 'story', ['title', 'date', 'text'], 'Awal Pertemuan | Januari 2024 | Kami bertemu di...'),
+      lines('Dress code: acara | warna, dipisah koma', 'dress_code', ['name', 'colors'], 'Akad | Terakota #d9775a, Krem #efcf98'),
       field('Alamat kado', c, 'gift_address', { rows: 2 }), field('Penutup', c, 'closing', { rows: 2 })
     ];
   }

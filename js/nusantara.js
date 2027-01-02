@@ -31,16 +31,14 @@
   };
   const theme = (slug, agama = '') => { const [, p, s, a, bg] = ADAT[slug]; return { primary_color: p, secondary_color: s, accent_color: a, bg_color: bg, surface_color: '#fffdf8', text_color: '#2b1d18', font_heading: 'Great Vibes', font_body: 'Lora', radius_style: 'soft', ornament_url: '', motif: slug, agama }; };
   const presets = Object.keys(ADAT).map(slug => ({ slug: 'adat-' + slug, name: 'Adat ' + ADAT[slug][0], category: 'tradisi,adat,keluarga', theme: theme(slug) }));
-  Object.keys(ADAT).forEach(k => presets.push({ slug: 'ruang-' + k, name: 'Interaktif ' + ADAT[k][0], category: 'tradisi,adat,keluarga', theme: { ...theme(k), motif: 'ruang' + k } }));
   UD.PRESETS.push(...presets);
 
   const base = UD.applyTheme;
   UD.applyTheme = (t = {}, slug = '') => {
     base(t, slug);
-    const key = (t.motif || '').replace(/^ruang/, ''), root = document.documentElement, m = ADAT[key];
-    root.dataset.mode = m && key !== t.motif ? 'ruang' : '';
+    const root = document.documentElement, m = ADAT[t.motif];
     root.dataset.layout = m ? 'nusantara' : '';
-    root.dataset.motif = key;
+    root.dataset.motif = t.motif || '';
     const svg = m && `<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><path d='${m[5]}' fill='none' stroke='${t.secondary_color || m[2]}' stroke-width='1.5'/></svg>`;
     root.style.setProperty('--motif', m ? `url("data:image/svg+xml,${encodeURIComponent(svg)}")` : 'none');
   };
@@ -105,56 +103,6 @@
     });
   };
 
-  /* Tema interaktif: rumah adat, tiap tombol membuka satu bagian undangan */
-  const ATAP = {
-    minang: 'M10 30Q45 105 100 90Q125 85 140 45Q150 80 160 80T180 45Q195 85 220 90Q275 105 310 30Q295 120 270 130H50Q25 120 10 30',
-    jawa: 'M20 130L90 95H115L135 40H185L205 95H230L300 130Z', sunda: 'M20 130L160 45L300 130ZM160 45L135 20M160 45L185 20',
-    batak: 'M25 25Q160 125 295 10L270 130H50Z', bali: 'M105 40L160 15L215 40ZM80 82L160 48L240 82ZM40 130L160 90L280 130Z',
-    bugis: 'M40 130L160 25L280 130ZM112 68H208M92 86H228', limas: 'M20 130L100 60H220L300 130Z', papua: 'M50 130Q60 25 160 25T270 130Z',
-    dayak: 'M5 130L40 70H280L315 130ZM40 70L15 40M280 70L305 40', tionghoa: 'M10 100Q60 105 80 55H240Q260 105 310 100L290 130H30Z'
-  };
-  const SAMA = { betawi: 'limas', aceh: 'bugis', melayu: 'limas', palembang: 'limas', banjar: 'bugis', ambon: 'limas', walnut: 'jawa' };
-  const LABEL = { hero: ['💌', 'Undangan'], profile: ['👫', 'Mempelai'], schedule: ['📅', 'Acara'], gallery: ['🖼️', 'Galeri'], rsvp: ['✍️', 'RSVP'], gift: ['🎁', 'Hadiah'], story: ['📖', 'Cerita'], wishes: ['💬', 'Ucapan'], countdown: ['⏳', 'Hitung Mundur'], qr: ['🔳', 'QR'], closing: ['🙏', 'Penutup'] };
-  /* Latar bergambar per adat. Posisi tombol [kiri %, atas %] di atas gambar */
-  const LATAR = { minang: { src: 'css/kamar-minang.jpg', pos: [[83, 43], [50, 35], [28, 60], [83, 74], [50, 89]] } };
-  // [nama, ikon (path SVG 24x24), bagian yang digabung]
-  const MENU = [
-    ['Mempelai', 'M12 20C-4 10 6-1 12 7C18-1 28 10 12 20Z', ['hero', 'profile', 'story']],
-    ['Acara', 'M4 6H20V20H4ZM4 11H20M8 3V8M16 3V8', ['schedule', 'countdown', 'qr']],
-    ['Galeri', 'M3 5H21V19H3ZM3 17L9 11L14 16L17 13L21 17', ['gallery', 'video']],
-    ['Hadiah', 'M4 10H20V20H4ZM3 7H21V10H3ZM12 7V20M12 7C5 7 7 1 12 7C17 1 19 7 12 7', ['gift']],
-    ['Ucapan', 'M3 5H21V19H3ZM3 6L12 13L21 6', ['rsvp', 'wishes', 'closing']]
-  ];
-  const room = app => {
-    const { el } = UD, key = document.documentElement.dataset.motif, bg = LATAR[key];
-    const groups = MENU.map(() => el('div', { class: 'isi' }));
-    app.querySelectorAll('.block').forEach(b => {
-      const i = MENU.findIndex(m => m[2].includes(b.id.replace('b-', '')));
-      groups[i < 0 ? 1 : i].append(b);
-    });
-    const panel = el('div', { class: 'panel' }, groups);
-    const close = el('button', { type: 'button', class: 'tutup', 'aria-label': 'Tutup' }, '✕');
-    const shade = el('div', { class: 'shade' });
-    close.onclick = shade.onclick = () => app.classList.remove('popup');
-    const spots = MENU.map(([name, path], i) => {
-      if (!groups[i].children.length) return null;
-      const medal = el('span', { class: 'medali' });
-      medal.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
-      const gambar = key === 'minang' && ['mempelai', 'acara', 'galeri', 'hadiah', 'rsvp'][i];
-      const btn = el('button', { type: 'button', style: `animation-delay:-${i * .7}s`, onclick: () => { groups.forEach(g => g.classList.toggle('aktif', g === groups[i])); app.classList.add('popup'); panel.scrollTop = 0; } }, gambar ? el('img', { src: `css/tombol-${gambar}.webp`, alt: name }) : [medal, el('span', { class: 'pita' }, name)]);
-      if (gambar) btn.classList.add('stiker');
-      if (bg) { btn.style.left = bg.pos[i][0] + '%'; btn.style.top = bg.pos[i][1] + '%'; }
-      return btn;
-    });
-    const title = el('h2', {}, document.querySelector('#gate h1')?.textContent || ''), menu = el('div', { class: 'spots' }, spots);
-    const house = el('div', { class: 'rumah' });
-    house.innerHTML = `<svg viewBox="0 0 320 240" aria-hidden="true"><path class="badan" d="M55 130H265V215H55Z"/><path class="atap" d="${ATAP[SAMA[key] || key]}"/><path class="pintu" d="M138 215V160Q160 140 182 160V215ZM45 215h230v10H45Z"/></svg>`;
-    app.prepend(bg
-      ? el('div', { class: 'ruang gambar' }, el('div', { class: 'adegan' }, el('img', { src: bg.src, alt: '' }), title, menu))
-      : el('div', { class: 'ruang' }, title, house, menu));
-    app.append(shade, panel, close);
-  };
-
   /* Dipanggil setelah undangan dirender */
   UD.decorate = ev => {
     const { el, $, safeUrl } = UD, app = $('#app'), gate = $('#gate');
@@ -168,10 +116,6 @@
     const cover = on && ev.features.gallery && safeUrl(ev.content.gallery?.[0]);
     gate.classList.toggle('photo', !!cover);
     gate.style.setProperty('--cover', cover ? `url("${cover}")` : 'none');
-    if (!document.querySelector('.wa')) {
-      const pesan = 'Halo, saya ingin memesan undangan online.';
-      document.body.append(el('a', { class: 'wa', href: 'https://wa.me/6285975123673?text=' + encodeURIComponent(pesan), target: '_blank', rel: 'noopener', 'aria-label': 'Chat WhatsApp' }, 'WA'));
-    }
     slideGallery(app);
     cinema(app);
     if (!on) return;
@@ -184,11 +128,124 @@
       card.classList.add('datecard');
       card.prepend(el('div', { class: 'bigdate' }, el('strong', {}, f({ day: '2-digit' })), el('span', {}, f({ month: 'long', year: 'numeric' }))), el('span', { class: 'side', 'aria-hidden': 'true' }, name));
     });
-    if (document.documentElement.dataset.mode === 'ruang') return room(app);
     const links = [['hero', 'Awal'], ['profile', 'Mempelai'], ['schedule', 'Acara'], ['gallery', 'Galeri'], ['rsvp', 'RSVP'], ['qr', 'QR']]
       .filter(([id]) => $('#b-' + id)).map(([id, t]) => el('button', { type: 'button', onclick: () => $('#b-' + id).scrollIntoView() }, ev.event_type !== 'Pernikahan' && id === 'profile' ? 'Profil' : t));
     const bar = el('nav', { class: 'tabbar' }, links);
     bar.hidden = app.hidden;
     document.body.append(bar);
+  };
+})();
+
+/* Latar berornamen: rumah adat, hiasan gantung, dan bunga yang bergerak sesuai motif adat */
+(() => {
+  const P = 'var(--theme-primary)', S = 'var(--theme-secondary)', A = 'var(--theme-accent)';
+  const path = (d, fill = P, extra = '') => `<path d="${d}" fill="${fill}" ${extra}/>`;
+  const line = (d, color = S, w = 3) => `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round"/>`;
+  const rect = (x, y, w, h, fill = P) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"/>`;
+  const dot = (x, y, r, fill = S) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`;
+  const many = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join('');
+  /* dinding, jendela, dan tiang panggung */
+  const body = (x, w, y, h = 38, stilt = 22) => rect(x, y, w, h) +
+    many(Math.floor(w / 34), i => rect(x + 12 + i * 34, y + 9, 13, h - 16, S)) +
+    rect(x - 6, y + h, w + 12, 5, S) + many(Math.floor(w / 40) + 1, i => rect(x + 3 + i * ((w - 12) / Math.floor(w / 40)), y + h + 5, 6, stilt));
+
+  /* ---- Rumah / bangunan adat (bidang 400 x 220, dasar di y = 220) ---- */
+  const joglo = () => path('M40 152L110 118H290L360 152Z') + path('M122 118L164 54H236L278 118Z') +
+    line('M164 54Q200 40 236 54', S, 5) + line('M46 152H354M126 118H274') + body(82, 236, 156, 40, 19);
+  const HOUSE = {
+    walnut: joglo,
+    jawa: joglo,
+    minang: () => path('M14 34C58 120 118 118 140 56C150 102 178 104 200 14C222 104 250 102 260 56C282 118 342 120 386 34C372 112 340 150 330 156H70C60 150 28 112 14 34Z') +
+      line('M60 132Q130 150 200 124Q270 150 340 132') + line('M80 148H320') + body(78, 244, 156),
+    sunda: () => path('M30 148L86 120L200 62L314 120L370 148Z') + line('M200 62L172 26M200 62L228 26', P, 8) +
+      line('M36 147L86 120L200 64L314 120L364 147') + body(86, 228, 150, 42),
+    betawi: () => path('M36 140L88 112L128 70H272L312 112L364 140Z') + line('M128 70H272', S, 5) +
+      many(22, i => path(`M${52 + i * 13.5} 140l6.7 14 6.8-14z`, i % 2 ? S : A)) + body(72, 256, 154, 40, 20),
+    batak: () => path('M22 20Q96 118 210 110Q318 104 380 44L338 156H74Z') + line('M26 24Q96 116 210 108Q316 102 376 48', S, 5) +
+      line('M76 140H340M92 154L200 112L322 154') + body(90, 232, 156),
+    bali: () => [false, true].map(flip => `<g${flip ? ' transform="matrix(-1 0 0 1 400 0)"' : ''}>` +
+      path('M182 220V18L168 44H156V70H140V98H122V128H102V160H80V192H62V220Z') +
+      line('M156 70H182M140 98H182M122 128H182M102 160H182M80 192H182') + dot(168, 40, 6) + '</g>').join(''),
+    bugis: () => path('M48 142L200 42L352 142Z') + line('M48 142L200 42L352 142', S, 5) +
+      line('M94 112H306M126 91H274M158 70H242') + line('M200 42L186 18M200 42L214 18', P, 6) + body(80, 240, 144, 40, 34),
+    melayu: () => path('M40 148Q120 128 142 66Q200 92 258 66Q280 128 360 148Z') + line('M142 66L122 36M142 66L168 44M258 66L278 36M258 66L232 44', P, 7) +
+      line('M144 70Q200 96 256 70') + line('M52 146H348') + body(76, 248, 150, 40, 28),
+    aceh: () => path('M52 136L200 40L348 136Z') + path('M128 122L200 76L272 122Z', S) + path('M156 122L200 94L244 122Z', A) +
+      line('M200 40V16', P, 7) + dot(200, 14, 6) + body(66, 268, 136, 36, 44),
+    palembang: () => path('M30 152L96 108H128L162 58H238L272 108H304L370 152Z') +
+      many(9, i => path(`M${164 + i * 8} 58l4-14 4 14z`, S)) + line('M96 108H304', S, 5) + line('M30 152L16 130M370 152L384 130', P, 7) + body(74, 252, 154, 38, 24),
+    banjar: () => path('M24 154L120 124H280L376 154Z') + path('M122 138L200 10L278 138Z') + line('M122 138L200 10L278 138', S, 4) +
+      line('M200 10L184 -2M200 10L216 -2', P, 5) + body(82, 236, 152, 38, 26),
+    dayak: () => path('M22 130L62 74H338L378 130Z') + line('M62 74Q36 66 34 34Q48 56 74 62M338 74Q364 66 366 34Q352 56 326 62', S, 6) +
+      many(17, i => path(`M${40 + i * 19} 130l9.5-16 9.5 16z`, i % 2 ? A : S)) + body(34, 332, 130, 42, 44),
+    ambon: () => path('M30 138L150 58H250L370 138Z') + line('M150 58H250', S, 6) + line('M36 136H364') +
+      rect(44, 138, 312, 10) + many(9, i => rect(54 + i * 35.5, 148, 9, 60)) + rect(34, 206, 332, 14, S),
+    papua: () => [[104, 1], [292, .82]].map(([x, k]) => `<g transform="translate(${x} 220) scale(${k})">` +
+      path('M-88-66C-82-172 82-172 88-66Z') + line('M-60-80Q-40-132 0-142Q40-132 60-80M-30-76Q-20-112 0-118Q20-112 30-76') +
+      rect(-68, -66, 136, 66, A) + many(9, i => rect(-66 + i * 16, -66, 3, 66, P)) + rect(-16, -44, 32, 44, P) + '</g>').join(''),
+    tionghoa: () => path('M104 78Q140 72 152 40H248Q260 72 296 78Q250 92 200 88Q150 92 104 78Z') +
+      path('M44 138Q94 130 112 96H288Q306 130 356 138Q280 154 200 150Q120 154 44 138Z') + line('M150 40Q200 52 250 40', S, 5) +
+      line('M46 138Q120 154 200 150Q280 154 354 138') + rect(126, 88, 148, 16, A) +
+      many(4, i => rect(88 + i * 70, 148, 14, 72)) + rect(72, 148, 256, 12, S)
+  };
+
+  /* ---- Bunga sudut ---- */
+  const flower = (x, y, r, petals, fill, center) => `<g transform="translate(${x} ${y})"><g class="putar">` +
+    many(petals, i => `<ellipse cx="0" cy="${-r * .55}" rx="${r * (petals > 5 ? .22 : .4)}" ry="${r * .55}" fill="${fill}" stroke="${S}" stroke-width=".8" transform="rotate(${i * 360 / petals})"/>`) +
+    dot(0, 0, r * .22, center) + '</g></g>';
+  const leaf = (x, y, deg, s = 1, fill = P) => `<path transform="translate(${x} ${y}) rotate(${deg}) scale(${s})" d="M0 0Q16-18 46 0Q16 18 0 0Z" fill="${fill}"/>`;
+  /* [jumlah kelopak, warna kelopak, warna inti] */
+  const BUNGA = {
+    walnut: [8, S, A], jawa: [6, '#fffaf0', S], minang: [8, A, S], sunda: [5, '#fffaf0', S], betawi: [6, A, S], batak: [4, A, '#fff'],
+    bali: [5, '#fffaf0', '#f2b21b'], bugis: [6, A, S], melayu: [5, S, A], aceh: [8, A, S], palembang: [8, A, S], banjar: [6, S, A],
+    dayak: [4, A, S], ambon: [5, '#fffaf0', A], papua: [12, S, P], tionghoa: [5, '#d6455a', '#ffd76a']
+  };
+  const corner = key => {
+    const [n, fill, core] = BUNGA[key];
+    return `<svg viewBox="0 0 150 150">${[[8, 128, -62, 1.6], [24, 132, -30, 1.7], [40, 142, -6, 1.5], [10, 100, -88, 1.3]].map(l => leaf(...l)).join('')}` +
+      flower(44, 108, 34, n, fill, core) + flower(92, 128, 22, n, A, S) + flower(20, 66, 18, n, fill, core) + '</svg>';
+  };
+
+  /* ---- Hiasan gantung di atas ---- */
+  const strand = (x, len, inner) => `<g class="gantung" style="animation-delay:-${(x % 47) / 10}s;transform-origin:${x}px 0">${line(`M${x} 0V${len}`, S, 1.5)}${inner}</g>`;
+  const XS = [14, 38, 64, 336, 362, 386], LEN = [112, 78, 48, 52, 86, 120];
+  const hang = fn => XS.map((x, i) => strand(x, LEN[i], fn(x, LEN[i], i))).join('');
+  const GANTUNG = {
+    daun: () => hang((x, n) => many(Math.floor(n / 15), i => leaf(x, 12 + i * 15, i % 2 ? 40 : 140, .55))),
+    janur: () => hang((x, n) => many(Math.floor(n / 9), i => line(`M${x} ${8 + i * 9}q${i % 2 ? 14 : -14} 6 ${i % 2 ? 18 : -18} 24`, '#b9a63a', 3)) + dot(x, n, 4, S)),
+    melati: () => hang((x, n) => many(Math.floor(n / 10), i => dot(x, 8 + i * 10, 4, '#fffaf0')) + path(`M${x - 6} ${n}h12l-6 16z`, A)),
+    lampion: () => hang((x, n) => `<ellipse cx="${x}" cy="${n + 14}" rx="13" ry="16" fill="#c8161d" stroke="#eec15a" stroke-width="2"/>` +
+      line(`M${x} ${n - 1}v30M${x - 7} ${n + 3}q-5 11 0 22M${x + 7} ${n + 3}q5 11 0 22`, '#eec15a', 1) + rect(x - 6, n + 29, 12, 4, '#eec15a') + line(`M${x} ${n + 33}v14`, '#eec15a', 3)),
+    manggar: () => hang((x, n) => many(10, i => { const c = ['#e23b3b', '#f0b43c', '#1c9c6b', '#e4578f'][i % 4], a = i * Math.PI / 5; return line(`M${x} ${n}l${Math.cos(a) * 17} ${Math.sin(a) * 17}`, c, 2) + dot(x + Math.cos(a) * 17, n + Math.sin(a) * 17, 3, c); })),
+    bintang: () => hang((x, n) => many(Math.floor(n / 26), i => path(`M${x} ${14 + i * 26}l6 8-6 8-6-8z`, S)) + path(`M${x} ${n - 4}l10 12-10 12-10-12z`, A) + dot(x, n + 28, 3)),
+    bulu: () => hang((x, n) => many(Math.floor(n / 18), i => dot(x, 10 + i * 18, 4, i % 2 ? A : S)) +
+      path(`M${x} ${n}q16 24 0 52q-16-28 0-52z`, '#f7f2e6') + path(`M${x} ${n + 34}q6 8 0 18q-6-10 0-18z`, '#16110d') + line(`M${x} ${n}v50`, A, 1.2)),
+    ulos: () => hang((x, n) => ['#8e1f19', '#f5efe6', '#1c1414'].map((c, i) => line(`M${x - 5 + i * 5} 0V${n}`, c, 5)).join('') + many(3, i => line(`M${x - 5 + i * 5} ${n}v16`, S, 1.5)))
+  };
+  const HIAS = { walnut: 'melati', jawa: 'melati', minang: 'daun', sunda: 'daun', betawi: 'manggar', batak: 'ulos', bali: 'janur', bugis: 'bintang', melayu: 'bintang', aceh: 'bintang', palembang: 'bintang', banjar: 'melati', dayak: 'bulu', ambon: 'daun', papua: 'bulu', tionghoa: 'lampion' };
+
+  const div = (cls, html) => { const n = UD.el('div', { class: cls }); n.innerHTML = html; return n; }; // hanya SVG konstan di file ini
+  const scene = key => UD.el('div', { class: 'scene', 'aria-hidden': 'true' },
+    div('gantungan', `<svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMin meet">${GANTUNG[HIAS[key]]()}</svg>`),
+    div('rumah', `<svg viewBox="0 -6 400 226">${HOUSE[key]()}</svg>`),
+    div('bunga kiri', corner(key)), div('bunga kanan', corner(key)));
+  const frame = () => div('bingkai', '<svg viewBox="0 0 300 400" preserveAspectRatio="none">' +
+    ['M150 4C166 30 196 20 214 40C238 30 262 40 266 66C296 70 296 102 284 116V368Q262 374 266 396H34Q38 374 16 368V116C4 102 4 70 34 66C38 40 62 30 86 40C104 20 134 30 150 4Z']
+      .map(d => `<path d="${d}" fill="var(--theme-surface)" fill-opacity=".93" stroke="${P}" stroke-width="3" vector-effect="non-scaling-stroke"/>`).join('') + '</svg>');
+
+  Object.assign(UD.nusantara, { house: k => HOUSE[k](), hias: k => GANTUNG[HIAS[k]]() });
+
+  const base = UD.decorate;
+  UD.decorate = ev => {
+    base(ev); // animasi muncul dipasang lebih dulu, supaya ornamen tidak ikut disembunyikan
+    const key = ev.theme.motif, on = Object.prototype.hasOwnProperty.call(HOUSE, key);
+    document.querySelectorAll('.scene,.bingkai').forEach(n => n.remove());
+    document.documentElement.dataset.scene = on ? key : '';
+    if (!on) return;
+    for (const box of [UD.$('#gate'), UD.$('#b-hero')]) {
+      if (!box) continue;
+      box.querySelector('.arch').append(frame());
+      box.append(scene(key));
+    }
   };
 })();
